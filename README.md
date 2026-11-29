@@ -152,6 +152,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 1235 | [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/) | Hard | Dynamic Programming / Weighted Intervals + Binary Search | `dp/1235_maximum_profit_in_job_scheduling.py` |
 | 909 | [Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) | Medium | Graphs / BFS on a Board | `graphs/909_snakes_and_ladders.py` |
 | 907 | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) | Medium | Stack / Monotonic Stack Contribution | `stack/907_sum_of_subarray_minimums.py` |
+| 542 | [01 Matrix](https://leetcode.com/problems/01-matrix/) | Medium | Matrix / Multi-Source BFS | `matrix/542_01_matrix.py` |
+| 1048 | [Longest String Chain](https://leetcode.com/problems/longest-string-chain/) | Medium | DP / Sort by Length + Predecessor Map | `dp/1048_longest_string_chain.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2765,4 +2767,40 @@ Run the demo:
 
 ```bash
 python3 stack/907_sum_of_subarray_minimums.py
+```
+
+## 542 — 01 Matrix
+
+**Problem.** Given a binary matrix, return the distance from each cell to its nearest 0 (4-directional steps).
+
+**Thought process.**
+1. BFS from every 1 separately is O((mn)²). Flip it: every 0 is a source at distance 0.
+2. Seed one queue with all zeros at once (multi-source BFS). The wave expands one layer per step, so the first time it touches a cell, it came from the nearest 0.
+3. Mark 1-cells unvisited (−1); when popping a cell, give each unvisited neighbour dist + 1 and enqueue it. Each cell is set exactly once.
+4. Equivalent to plain BFS from a virtual super-source connected to every 0.
+
+**Complexity.** O(m·n) time, O(m·n) space.
+
+Run the demo:
+
+```bash
+python3 matrix/542_01_matrix.py
+```
+
+## 1048 — Longest String Chain
+
+**Problem.** A word is a predecessor of another if inserting exactly one letter makes it the other. Return the length of the longest chain of predecessors.
+
+**Thought process.**
+1. A word of length L can only follow a word of length L−1, so sort by length — every predecessor is scored before the word that needs it.
+2. best[w] = longest chain ending at w.
+3. Rather than comparing against all shorter words, generate w's L possible predecessors by deleting one character each, and look them up in the map: best[w] = 1 + max(best[pred]).
+4. Deleting (L options) beats inserting (26·(L+1) options), and hash lookups make each check O(L).
+
+**Complexity.** O(n log n + n·L²) time, O(n·L) space.
+
+Run the demo:
+
+```bash
+python3 dp/1048_longest_string_chain.py
 ```

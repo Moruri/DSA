@@ -551,6 +551,13 @@
 |---|-------|-------|------|
 | 907 | Sum of Subarray Minimums | Stack / Monotonic Stack Contribution | `stack/907_sum_of_subarray_minimums.py` |
 
+### 2026-11-29 (Sunday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 542 | 01 Matrix | Matrix / Multi-Source BFS | `matrix/542_01_matrix.py` |
+| 1048 | Longest String Chain | DP / Sort by Length + Predecessor Map | `dp/1048_longest_string_chain.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -632,5 +639,6 @@
 - **2026-11-26:** complete (1658 + 166)
 - **2026-11-27:** complete (1235 + 909)
 - **2026-11-28:** complete (907)
-- **Next open day:** 2026-11-29
-- **Remaining days in streak (from 2026-11-29 inclusive through 2026-12-09):** 11
+- **2026-11-29:** complete (542 + 1048)
+- **Next open day:** 2026-11-30
+- **Remaining days in streak (from 2026-11-30 inclusive through 2026-12-09):** 10
