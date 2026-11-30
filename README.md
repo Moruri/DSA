@@ -154,6 +154,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 907 | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) | Medium | Stack / Monotonic Stack Contribution | `stack/907_sum_of_subarray_minimums.py` |
 | 542 | [01 Matrix](https://leetcode.com/problems/01-matrix/) | Medium | Matrix / Multi-Source BFS | `matrix/542_01_matrix.py` |
 | 1048 | [Longest String Chain](https://leetcode.com/problems/longest-string-chain/) | Medium | DP / Sort by Length + Predecessor Map | `dp/1048_longest_string_chain.py` |
+| 34 | [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) | Medium | Binary Search / Lower-Bound Twice | `binary_search/34_find_first_and_last_position_of_element_in_sorted_array.py` |
+| 863 | [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | Medium | Trees / Parent Map + BFS | `trees/863_all_nodes_distance_k_in_binary_tree.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2803,4 +2805,40 @@ Run the demo:
 
 ```bash
 python3 dp/1048_longest_string_chain.py
+```
+
+## 34 — Find First and Last Position of Element in Sorted Array
+
+**Problem.** Given a sorted array and a target, return the first and last index of target (or [-1, -1]) in O(log n).
+
+**Thought process.**
+1. Duplicates form one contiguous block; we need both edges, so do boundary searches instead of "find any match".
+2. lower_bound(x) = first index with nums[i] >= x. The block is [lower_bound(target), lower_bound(target + 1) − 1].
+3. Half-open window [lo, hi): if nums[mid] < x go right (lo = mid + 1), else keep mid (hi = mid). Stops when lo == hi.
+4. Works because "nums[i] >= x" is a monotone False…True predicate — binary search finds its first True. One helper, two calls, no off-by-one variants.
+
+**Complexity.** O(log n) time, O(1) space.
+
+Run the demo:
+
+```bash
+python3 binary_search/34_find_first_and_last_position_of_element_in_sorted_array.py
+```
+
+## 863 — All Nodes Distance K in Binary Tree
+
+**Problem.** Given a binary tree, a target node and k, return the values of all nodes exactly k edges from target.
+
+**Thought process.**
+1. Paths can go up through the parent, but trees only point down. Fix it with one DFS that records parent[node].
+2. Now the tree is an undirected graph (left, right, parent neighbours).
+3. BFS from target with a visited set, k layers deep; the queue left over is exactly the distance-k nodes.
+4. BFS layers = shortest distances in an unweighted graph, and in a tree that path is unique.
+
+**Complexity.** O(n) time, O(n) space.
+
+Run the demo:
+
+```bash
+python3 trees/863_all_nodes_distance_k_in_binary_tree.py
 ```

@@ -558,6 +558,13 @@
 | 542 | 01 Matrix | Matrix / Multi-Source BFS | `matrix/542_01_matrix.py` |
 | 1048 | Longest String Chain | DP / Sort by Length + Predecessor Map | `dp/1048_longest_string_chain.py` |
 
+### 2026-11-30 (Monday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 34 | Find First and Last Position of Element in Sorted Array | Binary Search / Lower-Bound Twice | `binary_search/34_find_first_and_last_position_of_element_in_sorted_array.py` |
+| 863 | All Nodes Distance K in Binary Tree | Trees / Parent Map + BFS | `trees/863_all_nodes_distance_k_in_binary_tree.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -640,5 +647,6 @@
 - **2026-11-27:** complete (1235 + 909)
 - **2026-11-28:** complete (907)
 - **2026-11-29:** complete (542 + 1048)
-- **Next open day:** 2026-11-30
-- **Remaining days in streak (from 2026-11-30 inclusive through 2026-12-09):** 10
+- **2026-11-30:** complete (34 + 863)
+- **Next open day:** 2026-12-01
+- **Remaining days in streak (from 2026-12-01 inclusive through 2026-12-09):** 9
