@@ -156,6 +156,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 1048 | [Longest String Chain](https://leetcode.com/problems/longest-string-chain/) | Medium | DP / Sort by Length + Predecessor Map | `dp/1048_longest_string_chain.py` |
 | 34 | [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) | Medium | Binary Search / Lower-Bound Twice | `binary_search/34_find_first_and_last_position_of_element_in_sorted_array.py` |
 | 863 | [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | Medium | Trees / Parent Map + BFS | `trees/863_all_nodes_distance_k_in_binary_tree.py` |
+| 692 | [Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/) | Medium | Heap / Bounded Min-Heap + Custom Order | `heap/692_top_k_frequent_words.py` |
+| 61 | [Rotate List](https://leetcode.com/problems/rotate-list/) | Medium | Linked List / Ring + Cut | `linked_list/61_rotate_list.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2841,4 +2843,40 @@ Run the demo:
 
 ```bash
 python3 trees/863_all_nodes_distance_k_in_binary_tree.py
+```
+
+## 692 — Top K Frequent Words
+
+**Problem.** Return the k most frequent words, highest count first; ties broken alphabetically.
+
+**Thought process.**
+1. Count with a Counter — the hard part is the ordering, not the counting.
+2. "Better" = (higher count, then smaller word); as one sort key that is (-count, word).
+3. Only the best k matter, so keep a size-k min-heap whose top is the *worst* candidate (lower count, or same count but alphabetically later) and evict it whenever the heap exceeds k.
+4. Pop the heap (worst first) and reverse. `heapq.nsmallest(k, freq, key=lambda w: (-freq[w], w))` is the one-line version of the same idea.
+
+**Complexity.** O(n log k) time, O(n) space.
+
+Run the demo:
+
+```bash
+python3 heap/692_top_k_frequent_words.py
+```
+
+## 61 — Rotate List
+
+**Problem.** Rotate a singly linked list to the right by k places.
+
+**Thought process.**
+1. Rotating right by k moves the last k nodes to the front; rotating by n is a no-op, so use k % n.
+2. One pass gets the length n and the tail.
+3. Link tail → head to form a ring; rotation is now just choosing where to cut.
+4. Walk n − k − 1 steps to the new tail, take its next as the new head, cut. Relative order is preserved by the ring, so the cut yields exactly the rotation.
+
+**Complexity.** O(n) time, O(1) extra space.
+
+Run the demo:
+
+```bash
+python3 linked_list/61_rotate_list.py
 ```
