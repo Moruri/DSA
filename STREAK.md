@@ -572,6 +572,13 @@
 | 692 | Top K Frequent Words | Heap / Bounded Min-Heap + Custom Order | `heap/692_top_k_frequent_words.py` |
 | 61 | Rotate List | Linked List / Ring + Cut | `linked_list/61_rotate_list.py` |
 
+### 2026-12-02 (Wednesday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 1423 | Maximum Points You Can Obtain from Cards | Sliding Window / Complement Window | `sliding_window/1423_maximum_points_you_can_obtain_from_cards.py` |
+| 802 | Find Eventual Safe States | Graphs / Reverse Topological Sort | `graphs/802_find_eventual_safe_states.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -656,5 +663,6 @@
 - **2026-11-29:** complete (542 + 1048)
 - **2026-11-30:** complete (34 + 863)
 - **2026-12-01:** complete (692 + 61)
-- **Next open day:** 2026-12-02
-- **Remaining days in streak (from 2026-12-02 inclusive through 2026-12-09):** 8
+- **2026-12-02:** complete (1423 + 802)
+- **Next open day:** 2026-12-03
+- **Remaining days in streak (from 2026-12-03 inclusive through 2026-12-09):** 7

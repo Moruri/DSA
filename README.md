@@ -158,6 +158,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 863 | [All Nodes Distance K in Binary Tree](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) | Medium | Trees / Parent Map + BFS | `trees/863_all_nodes_distance_k_in_binary_tree.py` |
 | 692 | [Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/) | Medium | Heap / Bounded Min-Heap + Custom Order | `heap/692_top_k_frequent_words.py` |
 | 61 | [Rotate List](https://leetcode.com/problems/rotate-list/) | Medium | Linked List / Ring + Cut | `linked_list/61_rotate_list.py` |
+| 1423 | [Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) | Medium | Sliding Window / Complement Window | `sliding_window/1423_maximum_points_you_can_obtain_from_cards.py` |
+| 802 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) | Medium | Graphs / Reverse Topological Sort | `graphs/802_find_eventual_safe_states.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2879,4 +2881,39 @@ Run the demo:
 
 ```bash
 python3 linked_list/61_rotate_list.py
+```
+
+## 1423 — Maximum Points You Can Obtain from Cards
+
+**Problem.** Take exactly k cards, each from the left or right end of the row; maximise the total.
+
+**Thought process.**
+1. Order of picks doesn't matter — any hand is "first i cards + last k − i cards", so only k + 1 hands exist.
+2. Equivalently, the cards left behind are one contiguous middle block of length n − k; maximise the take by minimising that block.
+3. Start with the first k cards, then k times swap the innermost left card for the next card from the right end, updating the sum in O(1).
+
+**Complexity.** O(k) time, O(1) extra space.
+
+Run the demo:
+
+```bash
+python3 sliding_window/1423_maximum_points_you_can_obtain_from_cards.py
+```
+
+## 802 — Find Eventual Safe States
+
+**Problem.** In a directed graph, return (sorted) every node from which all paths end at a terminal node.
+
+**Thought process.**
+1. Terminals are safe; a node is safe iff all its out-neighbours are safe — peel from the sinks.
+2. Reverse the edges and keep each node's original out-degree; queue all out-degree-0 nodes.
+3. Each confirmed-safe node decrements its predecessors' counts; a count reaching 0 means every child is safe, so enqueue it.
+4. Nodes on or leading into a cycle never reach 0 and stay unsafe automatically (3-colour DFS is the alternative).
+
+**Complexity.** O(V + E) time and space.
+
+Run the demo:
+
+```bash
+python3 graphs/802_find_eventual_safe_states.py
 ```
