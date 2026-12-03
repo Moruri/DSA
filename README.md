@@ -160,6 +160,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 61 | [Rotate List](https://leetcode.com/problems/rotate-list/) | Medium | Linked List / Ring + Cut | `linked_list/61_rotate_list.py` |
 | 1423 | [Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) | Medium | Sliding Window / Complement Window | `sliding_window/1423_maximum_points_you_can_obtain_from_cards.py` |
 | 802 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) | Medium | Graphs / Reverse Topological Sort | `graphs/802_find_eventual_safe_states.py` |
+| 1319 | [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | Union-Find / Counting Components | `union_find/1319_number_of_operations_to_make_network_connected.py` |
+| 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Backtracking / Duplicate Skipping | `backtracking/90_subsets_ii.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2916,4 +2918,40 @@ Run the demo:
 
 ```bash
 python3 graphs/802_find_eventual_safe_states.py
+```
+
+## 1319 — Number of Operations to Make Network Connected
+
+**Problem.** n computers joined by cables; each operation moves one existing cable anywhere. Return the minimum operations to connect everything, or -1.
+
+**Thought process.**
+1. A connected graph on n nodes needs at least n − 1 edges — fewer cables means -1, no matter how you rewire.
+2. Otherwise only components matter: c components need exactly c − 1 new links, and each move adds one.
+3. Spares always exist: edges that close a cycle are redundant, and with E ≥ n − 1 there are at least c − 1 of them.
+4. Count components with Union-Find — every successful union drops the count by one.
+
+**Complexity.** O(n + E·α(n)) time, O(n) space.
+
+Run the demo:
+
+```bash
+python3 union_find/1319_number_of_operations_to_make_network_connected.py
+```
+
+## 90 — Subsets II
+
+**Problem.** Return every subset of an array that may contain duplicates, with no duplicate subsets.
+
+**Thought process.**
+1. Start from the Subsets (78) recursion: at each level, any later index can be the next element; record every node.
+2. Duplicates create identical sibling branches, so sort to group equal values.
+3. Within one loop level, skip nums[i] when i > start and nums[i] == nums[i−1] — only the first copy may open a branch at that level, while deeper levels can still take the next copy (that's how [2,2] appears).
+4. Each subset is built once, from the leftmost copies of each value.
+
+**Complexity.** O(n·2ⁿ) time worst case, O(n) recursion depth plus output.
+
+Run the demo:
+
+```bash
+python3 backtracking/90_subsets_ii.py
 ```

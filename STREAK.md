@@ -579,6 +579,13 @@
 | 1423 | Maximum Points You Can Obtain from Cards | Sliding Window / Complement Window | `sliding_window/1423_maximum_points_you_can_obtain_from_cards.py` |
 | 802 | Find Eventual Safe States | Graphs / Reverse Topological Sort | `graphs/802_find_eventual_safe_states.py` |
 
+### 2026-12-03 (Thursday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 1319 | Number of Operations to Make Network Connected | Union-Find / Counting Components | `union_find/1319_number_of_operations_to_make_network_connected.py` |
+| 90 | Subsets II | Backtracking / Duplicate Skipping | `backtracking/90_subsets_ii.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -664,5 +671,6 @@
 - **2026-11-30:** complete (34 + 863)
 - **2026-12-01:** complete (692 + 61)
 - **2026-12-02:** complete (1423 + 802)
-- **Next open day:** 2026-12-03
-- **Remaining days in streak (from 2026-12-03 inclusive through 2026-12-09):** 7
+- **2026-12-03:** complete (1319 + 90)
+- **Next open day:** 2026-12-04
+- **Remaining days in streak (from 2026-12-04 inclusive through 2026-12-09):** 6
