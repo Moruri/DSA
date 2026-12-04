@@ -586,6 +586,13 @@
 | 1319 | Number of Operations to Make Network Connected | Union-Find / Counting Components | `union_find/1319_number_of_operations_to_make_network_connected.py` |
 | 90 | Subsets II | Backtracking / Duplicate Skipping | `backtracking/90_subsets_ii.py` |
 
+### 2026-12-04 (Friday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 1209 | Remove All Adjacent Duplicates in String II | Stack / Run-Length Counting | `stack/1209_remove_all_adjacent_duplicates_in_string_ii.py` |
+| 1027 | Longest Arithmetic Subsequence | Dynamic Programming / Hash Map per Index | `dp/1027_longest_arithmetic_subsequence.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -672,5 +679,6 @@
 - **2026-12-01:** complete (692 + 61)
 - **2026-12-02:** complete (1423 + 802)
 - **2026-12-03:** complete (1319 + 90)
-- **Next open day:** 2026-12-04
-- **Remaining days in streak (from 2026-12-04 inclusive through 2026-12-09):** 6
+- **2026-12-04:** complete (1209 + 1027)
+- **Next open day:** 2026-12-05
+- **Remaining days in streak (from 2026-12-05 inclusive through 2026-12-09):** 5

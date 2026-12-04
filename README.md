@@ -162,6 +162,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 802 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) | Medium | Graphs / Reverse Topological Sort | `graphs/802_find_eventual_safe_states.py` |
 | 1319 | [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Medium | Union-Find / Counting Components | `union_find/1319_number_of_operations_to_make_network_connected.py` |
 | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Backtracking / Duplicate Skipping | `backtracking/90_subsets_ii.py` |
+| 1209 | [Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) | Medium | Stack / Run-Length Counting | `stack/1209_remove_all_adjacent_duplicates_in_string_ii.py` |
+| 1027 | [Longest Arithmetic Subsequence](https://leetcode.com/problems/longest-arithmetic-subsequence/) | Medium | Dynamic Programming / Hash Map per Index | `dp/1027_longest_arithmetic_subsequence.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2954,4 +2956,40 @@ Run the demo:
 
 ```bash
 python3 backtracking/90_subsets_ii.py
+```
+
+## 1209 — Remove All Adjacent Duplicates in String II
+
+**Problem.** Repeatedly delete k adjacent equal letters until none remain; return the result.
+
+**Thought process.**
+1. Deletions can glue runs together, so we need a cheap way to look back — a stack.
+2. Push run-length pairs [char, count] instead of single chars, so the top is always the current run.
+3. Same char extends the top run; a new char pushes [c, 1]. When a count hits k, pop it — the run below is exposed and later chars extend it, handling chain reactions for free.
+4. Expand the pairs to rebuild the string.
+
+**Complexity.** O(n) time, O(n) space.
+
+Run the demo:
+
+```bash
+python3 stack/1209_remove_all_adjacent_duplicates_in_string_ii.py
+```
+
+## 1027 — Longest Arithmetic Subsequence
+
+**Problem.** Length of the longest subsequence whose consecutive differences are all equal.
+
+**Thought process.**
+1. A chain is identified by its last element and its step d.
+2. dp[i][d] = longest arithmetic subsequence ending at i with difference d (a dict per index, since d can be negative and sparse).
+3. For each pair j < i: dp[i][d] = dp[j].get(d, 1) + 1 with d = nums[i] − nums[j].
+4. Like LIS (300), but the chain is also keyed by step size; the answer is the max entry (at least 2).
+
+**Complexity.** O(n²) time, O(n²) space.
+
+Run the demo:
+
+```bash
+python3 dp/1027_longest_arithmetic_subsequence.py
 ```
