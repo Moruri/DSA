@@ -164,6 +164,7 @@ Data Structures & Algorithms practice solutions (Python).
 | 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Medium | Backtracking / Duplicate Skipping | `backtracking/90_subsets_ii.py` |
 | 1209 | [Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) | Medium | Stack / Run-Length Counting | `stack/1209_remove_all_adjacent_duplicates_in_string_ii.py` |
 | 1027 | [Longest Arithmetic Subsequence](https://leetcode.com/problems/longest-arithmetic-subsequence/) | Medium | Dynamic Programming / Hash Map per Index | `dp/1027_longest_arithmetic_subsequence.py` |
+| 304 | [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) | Medium | Matrix / 2D Prefix Sums | `matrix/304_range_sum_query_2d_immutable.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -2992,4 +2993,22 @@ Run the demo:
 
 ```bash
 python3 dp/1027_longest_arithmetic_subsequence.py
+```
+
+## 304 — Range Sum Query 2D - Immutable
+
+**Problem.** Given a fixed 2D matrix, answer many `sumRegion(r1, c1, r2, c2)` queries (inclusive rectangle sums) in O(1) each.
+
+**Thought process.**
+1. Summing each rectangle cell by cell is O(rows·cols) per query and repeats the same work; the matrix never changes, so precompute once.
+2. Lift 1D prefix sums to 2D: `P[r][c]` = sum of everything above-left of `(r, c)`, padded with a zero row and column so edges need no special cases.
+3. Build with inclusion-exclusion: `P[r+1][c+1] = m[r][c] + P[r][c+1] + P[r+1][c] - P[r][c]` (the top-left block is counted twice, so subtract it once).
+4. Query in reverse: `P[r2+1][c2+1] - P[r1][c2+1] - P[r2+1][c1] + P[r1][c1]`, cutting off the strips above and to the left, then adding back the corner that was removed twice.
+
+**Complexity.** O(rows·cols) build time and space; O(1) per query.
+
+Run the demo:
+
+```bash
+python3 matrix/304_range_sum_query_2d_immutable.py
 ```
