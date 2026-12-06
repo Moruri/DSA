@@ -599,6 +599,13 @@
 |---|-------|-------|------|
 | 304 | Range Sum Query 2D - Immutable | Matrix / 2D Prefix Sums | `matrix/304_range_sum_query_2d_immutable.py` |
 
+### 2026-12-06 (Sunday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 421 | Maximum XOR of Two Numbers in an Array | Trie / Bitwise Trie | `trie/421_maximum_xor_of_two_numbers_in_an_array.py` |
+| 1647 | Minimum Deletions to Make Character Frequencies Unique | Greedy / Frequency Counting | `greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -687,5 +694,6 @@
 - **2026-12-03:** complete (1319 + 90)
 - **2026-12-04:** complete (1209 + 1027)
 - **2026-12-05:** complete (304)
-- **Next open day:** 2026-12-06
-- **Remaining days in streak (from 2026-12-06 inclusive through 2026-12-09):** 4
+- **2026-12-06:** complete (421 + 1647)
+- **Next open day:** 2026-12-07
+- **Remaining days in streak (from 2026-12-07 inclusive through 2026-12-09):** 3

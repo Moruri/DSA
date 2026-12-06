@@ -165,6 +165,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 1209 | [Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) | Medium | Stack / Run-Length Counting | `stack/1209_remove_all_adjacent_duplicates_in_string_ii.py` |
 | 1027 | [Longest Arithmetic Subsequence](https://leetcode.com/problems/longest-arithmetic-subsequence/) | Medium | Dynamic Programming / Hash Map per Index | `dp/1027_longest_arithmetic_subsequence.py` |
 | 304 | [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) | Medium | Matrix / 2D Prefix Sums | `matrix/304_range_sum_query_2d_immutable.py` |
+| 421 | [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | Medium | Trie / Bitwise Trie | `trie/421_maximum_xor_of_two_numbers_in_an_array.py` |
+| 1647 | [Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) | Medium | Greedy / Frequency Counting | `greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -3011,4 +3013,40 @@ Run the demo:
 
 ```bash
 python3 matrix/304_range_sum_query_2d_immutable.py
+```
+
+## 421 — Maximum XOR of Two Numbers in an Array
+
+**Problem.** Return the largest `nums[i] XOR nums[j]` over all pairs.
+
+**Thought process.**
+1. Pairs are O(n²); instead ask, for each x, "which stored number XORs best with x?"
+2. A higher bit outweighs all lower bits combined, so the best partner disagrees with x on the highest possible bit first: a greedy walk from bit 30 down.
+3. Store numbers in a binary trie (MSB first). Querying x, prefer the child with the opposite bit at each level (locks a 1 into the XOR); fall back to the same bit only when forced.
+4. Insert each number, query it, keep the max.
+
+**Complexity.** O(31·n) time and trie space.
+
+Run the demo:
+
+```bash
+python3 trie/421_maximum_xor_of_two_numbers_in_an_array.py
+```
+
+## 1647 — Minimum Deletions to Make Character Frequencies Unique
+
+**Problem.** Delete the fewest characters so no two letters share the same (non-zero) frequency.
+
+**Thought process.**
+1. Only the counts matter: count letters, keep up to 26 numbers.
+2. Deletions only lower counts, so sort counts descending and keep a ceiling for the next one.
+3. The top count stays; each next count is capped at (previous kept − 1), floored at 0, paying the difference.
+4. Lowering to the largest free value is optimal: higher would collide, lower wastes deletions and squeezes later counts.
+
+**Complexity.** O(n) time, O(1) extra space (26 letters).
+
+Run the demo:
+
+```bash
+python3 greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py
 ```
