@@ -606,6 +606,13 @@
 | 421 | Maximum XOR of Two Numbers in an Array | Trie / Bitwise Trie | `trie/421_maximum_xor_of_two_numbers_in_an_array.py` |
 | 1647 | Minimum Deletions to Make Character Frequencies Unique | Greedy / Frequency Counting | `greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py` |
 
+### 2026-12-07 (Monday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 162 | Find Peak Element | Binary Search / Slope Following | `binary_search/162_find_peak_element.py` |
+| 92 | Reverse Linked List II | Linked List / In-place Sublist Reversal | `linked_list/92_reverse_linked_list_ii.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -695,5 +702,6 @@
 - **2026-12-04:** complete (1209 + 1027)
 - **2026-12-05:** complete (304)
 - **2026-12-06:** complete (421 + 1647)
-- **Next open day:** 2026-12-07
-- **Remaining days in streak (from 2026-12-07 inclusive through 2026-12-09):** 3
+- **2026-12-07:** complete (162 + 92)
+- **Next open day:** 2026-12-08
+- **Remaining days in streak (from 2026-12-08 inclusive through 2026-12-09):** 2

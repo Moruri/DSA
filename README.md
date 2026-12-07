@@ -167,6 +167,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 304 | [Range Sum Query 2D - Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) | Medium | Matrix / 2D Prefix Sums | `matrix/304_range_sum_query_2d_immutable.py` |
 | 421 | [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) | Medium | Trie / Bitwise Trie | `trie/421_maximum_xor_of_two_numbers_in_an_array.py` |
 | 1647 | [Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) | Medium | Greedy / Frequency Counting | `greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py` |
+| 162 | [Find Peak Element](https://leetcode.com/problems/find-peak-element/) | Medium | Binary Search / Slope Following | `binary_search/162_find_peak_element.py` |
+| 92 | [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium | Linked List / In-place Sublist Reversal | `linked_list/92_reverse_linked_list_ii.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -3049,4 +3051,40 @@ Run the demo:
 
 ```bash
 python3 greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py
+```
+
+## 162 — Find Peak Element
+
+**Problem.** Return the index of any element strictly greater than its neighbours (borders count as -infinity), in O(log n).
+
+**Thought process.**
+1. Binary search doesn't need sorted data, only a rule that says which half surely holds an answer.
+2. Compare nums[mid] with nums[mid+1]. Uphill to the right means a peak lies in (mid, hi]: either values rise to the end (the last element is a peak) or they drop somewhere (the top before the drop is a peak).
+3. Downhill means a peak lies in [lo, mid], with mid itself a candidate.
+4. The invariant "[lo, hi] holds a peak" survives every step; when lo == hi that index is a peak.
+
+**Complexity.** O(log n) time, O(1) space.
+
+Run the demo:
+
+```bash
+python3 binary_search/162_find_peak_element.py
+```
+
+## 92 — Reverse Linked List II
+
+**Problem.** Reverse the nodes between positions left and right (1-indexed) in one pass.
+
+**Thought process.**
+1. A dummy node before head removes the special case when left = 1.
+2. Walk prev to the node just before the segment; curr is the segment's first node and will end up as its tail.
+3. Head insertion, (right - left) times: unhook curr.next and insert it right after prev. Each move pushes one more node to the front of the segment.
+4. prev and curr never change identity, so the links to the untouched prefix and suffix stay valid after every step.
+
+**Complexity.** O(n) time, O(1) extra space.
+
+Run the demo:
+
+```bash
+python3 linked_list/92_reverse_linked_list_ii.py
 ```
