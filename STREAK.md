@@ -613,6 +613,13 @@
 | 162 | Find Peak Element | Binary Search / Slope Following | `binary_search/162_find_peak_element.py` |
 | 92 | Reverse Linked List II | Linked List / In-place Sublist Reversal | `linked_list/92_reverse_linked_list_ii.py` |
 
+### 2026-12-08 (Tuesday) — complete (quota 2)
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 1405 | Longest Happy String | Heap / Greedy Max-Heap | `heap/1405_longest_happy_string.py` |
+| 113 | Path Sum II | Trees / DFS + Backtracking | `trees/113_path_sum_ii.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -703,5 +710,6 @@
 - **2026-12-05:** complete (304)
 - **2026-12-06:** complete (421 + 1647)
 - **2026-12-07:** complete (162 + 92)
-- **Next open day:** 2026-12-08
-- **Remaining days in streak (from 2026-12-08 inclusive through 2026-12-09):** 2
+- **2026-12-08:** complete (1405 + 113)
+- **Next open day:** 2026-12-09 (final day)
+- **Remaining days in streak (from 2026-12-09 inclusive through 2026-12-09):** 1

@@ -169,6 +169,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 1647 | [Minimum Deletions to Make Character Frequencies Unique](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) | Medium | Greedy / Frequency Counting | `greedy/1647_minimum_deletions_to_make_character_frequencies_unique.py` |
 | 162 | [Find Peak Element](https://leetcode.com/problems/find-peak-element/) | Medium | Binary Search / Slope Following | `binary_search/162_find_peak_element.py` |
 | 92 | [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium | Linked List / In-place Sublist Reversal | `linked_list/92_reverse_linked_list_ii.py` |
+| 1405 | [Longest Happy String](https://leetcode.com/problems/longest-happy-string/) | Medium | Heap / Greedy Max-Heap | `heap/1405_longest_happy_string.py` |
+| 113 | [Path Sum II](https://leetcode.com/problems/path-sum-ii/) | Medium | Trees / DFS + Backtracking | `trees/113_path_sum_ii.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -3087,4 +3089,40 @@ Run the demo:
 
 ```bash
 python3 linked_list/92_reverse_linked_list_ii.py
+```
+
+## 1405 — Longest Happy String
+
+**Problem.** Using at most a 'a's, b 'b's and c 'c's, build the longest string with no "aaa", "bbb" or "ccc".
+
+**Thought process.**
+1. The letter with the most copies left is the one at risk of being stranded, so spend it whenever the rules allow: keep counts in a max-heap.
+2. Pop the largest. If the last two characters are already that letter, pop the second-largest instead, write just one of it as a separator, and push both back.
+3. If the largest is blocked and nothing else remains, stop: no arrangement can place more of it.
+4. Writing one character at a time lets the counts rebalance: two of the big pile, one separator, repeat.
+
+**Complexity.** O(a + b + c) time (heap holds at most 3 entries), O(1) extra space.
+
+Run the demo:
+
+```bash
+python3 heap/1405_longest_happy_string.py
+```
+
+## 113 — Path Sum II
+
+**Problem.** Return every root-to-leaf path whose values sum to targetSum.
+
+**Thought process.**
+1. Every path must be checked, so DFS carrying the current path.
+2. Carry the remaining target (subtract on the way down); a leaf matches when the remainder hits 0. Values can be negative, so no early pruning.
+3. Share one path list: append on entry, pop on exit, and copy it (path[:]) only when a leaf matches.
+4. Only test at true leaves (no children), since a one-child node isn't an end point.
+
+**Complexity.** O(n·h) worst-case time (copying matching paths), O(h) extra space.
+
+Run the demo:
+
+```bash
+python3 trees/113_path_sum_ii.py
 ```
