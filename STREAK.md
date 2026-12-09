@@ -620,6 +620,13 @@
 | 1405 | Longest Happy String | Heap / Greedy Max-Heap | `heap/1405_longest_happy_string.py` |
 | 113 | Path Sum II | Trees / DFS + Backtracking | `trees/113_path_sum_ii.py` |
 
+### 2026-12-09 (Wednesday) — complete (quota 2) — final day
+
+| # | Title | Topic | Path |
+|---|-------|-------|------|
+| 904 | Fruit Into Baskets | Sliding Window / Hash Map | `sliding_window/904_fruit_into_baskets.py` |
+| 1202 | Smallest String With Swaps | Union-Find / Components + Sorting | `union_find/1202_smallest_string_with_swaps.py` |
+
 ## Status
 
 - **2026-09-11:** complete (560 + 102) — catch-up applied 2026-09-12
@@ -711,5 +718,6 @@
 - **2026-12-06:** complete (421 + 1647)
 - **2026-12-07:** complete (162 + 92)
 - **2026-12-08:** complete (1405 + 113)
-- **Next open day:** 2026-12-09 (final day)
-- **Remaining days in streak (from 2026-12-09 inclusive through 2026-12-09):** 1
+- **2026-12-09:** complete (904 + 1202) — final day
+- **Streak status:** COMPLETE — all 90 days (2026-09-11 → 2026-12-09) landed
+- **Remaining days in streak:** 0

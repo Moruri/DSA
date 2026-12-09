@@ -171,6 +171,8 @@ Data Structures & Algorithms practice solutions (Python).
 | 92 | [Reverse Linked List II](https://leetcode.com/problems/reverse-linked-list-ii/) | Medium | Linked List / In-place Sublist Reversal | `linked_list/92_reverse_linked_list_ii.py` |
 | 1405 | [Longest Happy String](https://leetcode.com/problems/longest-happy-string/) | Medium | Heap / Greedy Max-Heap | `heap/1405_longest_happy_string.py` |
 | 113 | [Path Sum II](https://leetcode.com/problems/path-sum-ii/) | Medium | Trees / DFS + Backtracking | `trees/113_path_sum_ii.py` |
+| 904 | [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/) | Medium | Sliding Window / Hash Map | `sliding_window/904_fruit_into_baskets.py` |
+| 1202 | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | Medium | Union-Find / Components + Sorting | `union_find/1202_smallest_string_with_swaps.py` |
 
 ## 560 — Subarray Sum Equals K
 
@@ -3125,4 +3127,40 @@ Run the demo:
 
 ```bash
 python3 trees/113_path_sum_ii.py
+```
+
+## 904 — Fruit Into Baskets
+
+**Problem.** Pick fruit from a contiguous run of trees using two baskets, each holding one fruit type; return the most fruit you can collect.
+
+**Thought process.**
+1. Drop the story: it's the longest contiguous subarray with at most 2 distinct values.
+2. Grow a window to the right, counting types in a dict.
+3. When a third type appears, shrink from the left (deleting types whose count hits 0) until only 2 remain, then record the window length.
+4. If [l, r] is invalid, every wider window ending at r is too, so the left pointer only moves forward: each index enters and leaves once.
+
+**Complexity.** O(n) time, O(1) extra space (at most 3 keys).
+
+Run the demo:
+
+```bash
+python3 sliding_window/904_fruit_into_baskets.py
+```
+
+## 1202 — Smallest String With Swaps
+
+**Problem.** Given swappable index pairs (usable any number of times), return the lexicographically smallest string reachable.
+
+**Thought process.**
+1. Indices are nodes, pairs are edges. Swaps chain through shared indices, and unlimited transpositions inside a connected component allow any permutation of its characters.
+2. Characters never cross components, so each component is solved independently.
+3. To be lexicographically smallest, give the smallest characters to the smallest indices: sort the component's indices and characters, then zip them.
+4. Build the components with Union-Find (path halving + union by size), then group indices by root.
+
+**Complexity.** O(n log n + m·α(n)) time, O(n) space.
+
+Run the demo:
+
+```bash
+python3 union_find/1202_smallest_string_with_swaps.py
 ```
